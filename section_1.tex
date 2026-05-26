@@ -1,0 +1,47 @@
+\section{Introducción}
+
+\subsection{1.1 Motivación y Alcance}
+
+Particularmente llamativo resulta el contraste entre las ambiciosas metas de las misiones de espacio profundo y la fragilidad inherente de los sistemas electrónicos ante la radiación. Mientras exploramos destinos cada vez más distantes --Marte, los lunas heladas de Júpiter o incluso misiones interestelares preliminares--, la necesidad de procesadores capaces de operar de forma fiable durante años o décadas se vuelve crítica. 
+
+En este contexto surge la aviónica rad-hard como pilar fundamental. La iniciativa High Performance Spaceflight Computer (HPSC) de la NASA ejemplifica este esfuerzo, prometiendo mejoras de hasta 100 veces en rendimiento respecto a procesadores legacy, manteniendo al mismo tiempo tolerancia a radiación mediante diseño rad-hard-by-design (RHBD). No se trata solo de velocidad: la fiabilidad en entornos hostiles determina el éxito o el fracaso de una misión completa. 
+
+Aunque los enfoques basados en componentes comerciales (COTS) han demostrado utilidad en órbitas bajas, tienden a fallar dramáticamente más allá de la magnetosfera terrestre. Este trabajo examina precisamente esa brecha, enfocándose en arquitecturas que garanticen operación sostenida donde las tasas de fallo convencionales resultarían inaceptables.
+
+\subsection{1.2 Entornos de Radiación en Misiones Espaciales}
+
+Uno de los desafíos persistentes al analizar misiones de espacio profundo radica en la complejidad del entorno radiativo. Lejos de la protección que ofrece el campo magnético terrestre, las naves se exponen a flujos intensos de rayos cósmicos galácticos (GCR), partículas solares energéticas y, en ciertos trayectos, neutrones secundarios. 
+
+Estos entornos generan tres categorías principales de daño: dosis ionizante total (TID), que degrada parámetros eléctricos de forma acumulativa; efectos de desplazamiento (DDD), que afectan la estructura cristalina de los semiconductores; y efectos de evento único (SEE), capaces de provocar fallos transitorios o incluso catastróficos en un solo impacto. 
+
+El estándar de Radiation Hardness Assurance (RHA) de la NASA proporciona un marco sistemático para abordar estos riesgos en misiones más allá de LEO, enfatizando la necesidad de evaluaciones específicas por misión que consideren trayectorias, duración y shielding \cite{Gaza2023RHA}. En muchos casos estudiados, no obstante, cabe matizar que las predicciones de modelos ambientales subestiman la variabilidad solar, introduciendo incertidumbre significativa en el diseño.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\linewidth]{fig1.png}
+\caption{Espectro de radiación espacial típico en misiones de espacio profundo, mostrando contribuciones relativas de GCR, partículas solares y neutrones secundarios.}
+\label{fig:espectro_radiacion}
+\end{figure}
+
+\begin{table}[h]
+\centering
+\caption{Comparación de efectos TID y SEE en entornos espaciales representativos}
+\label{tab:tid_see}
+\begin{tabular}{lcc}
+\hline
+\textbf{Entorno} & \textbf{TID (krad(Si)/año)} & \textbf{Tasa SEE (eventos/device-día)} \\
+\hline
+LEO (ISS) & 0.1--1 & Baja--Moderada \\
+Cislunar & 5--20 & Moderada \\
+Espacio Profundo (Marte) & 10--50 & Alta \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection{1.3 Objetivos del Trabajo}
+
+Resulta revelador observar cómo la convergencia de requisitos computacionales y de fiabilidad está redefiniendo la ingeniería de aviónica. Este artículo busca, en primer lugar, contextualizar los desafíos radiativos específicos de misiones de espacio profundo y sus implicaciones para el diseño de sistemas críticos. 
+
+En segundo lugar, examina el estado del arte en tecnologías rad-hard, con énfasis en procesadores multicore RHBD como el HPSC. Finalmente, propone un marco integrado que combine mitigación de efectos, arquitecturas tolerantes a fallos y procesos RHA robustos, orientado a mejorar la fiabilidad general sin comprometer el rendimiento.
+
+Lejos de ofrecer soluciones definitivas, el presente trabajo pretende establecer bases técnicas sólidas y señalar direcciones prometedoras para futuras exploraciones.

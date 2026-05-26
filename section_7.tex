@@ -1,0 +1,27 @@
+\section{Conclusiones y Trabajos Futuros}
+
+\subsection{7.1 Conclusiones Principales}
+
+Particularmente llamativo resulta el progreso alcanzado cuando se alinean correctamente requisitos de rendimiento y fiabilidad en entornos extremos. Este trabajo ha demostrado que una arquitectura multicore RHBD basada en el High Performance Spaceflight Computer (HPSC) ofrece un salto significativo respecto a soluciones legacy, alcanzando mejoras de rendimiento del orden de 100 veces mientras mantiene tolerancia adecuada a dosis ionizantes y eventos de radiación \cite{NASA_HPSC2024}.
+
+Los resultados de pruebas y análisis confirman que la combinación de técnicas RHBD a nivel de hardware, mecanismos de fault-tolerance distribuidos y una integración sólida con el framework cFS genera un sistema capaz de operar con alta disponibilidad en misiones de espacio profundo. Lejos de ser una solución perfecta, el enfoque propuesto equilibra de forma razonable los trade-offs clásicos entre potencia computacional, consumo energético y robustez radiativa.
+
+En síntesis, la aviónica rad-hard deja de ser un cuello de botella limitante para convertirse en un habilitador clave de nuevas capacidades autónomas en exploración espacial lejana.
+
+\subsection{7.2 Recomendaciones}
+
+Resulta revelador observar cómo muchas misiones futuras podrían beneficiarse de adoptar estrategias híbridas desde las fases tempranas de diseño. Se recomienda priorizar plataformas basadas en HPSC o equivalentes para cargas útiles que demanden procesamiento intensivo, complementándolas con celdas analógicas endurecidas en interfaces críticas de sensado.
+
+Los equipos de diseño deberían implementar procesos RHA adaptativos que consideren desde el principio la variabilidad real de entornos más allá de LEO. Asimismo, resulta prudente mantener un enfoque incremental: validar primero en misiones de riesgo moderado (cislunar o Marte) antes de comprometer arquitecturas completas en exploraciones más ambiciosas. 
+
+La estandarización de interfaces y la reutilización de software de vuelo probado, como cFS, emergen como factores que reducen drásticamente costos y plazos de desarrollo.
+
+\subsection{7.3 Líneas de Investigación Futuras}
+
+Uno de los desafíos persistentes que surge al cerrar este tipo de estudios es reconocer cuánto camino queda por recorrer. Aunque los avances son palpables, el estándar de Radiation Hardness Assurance de la NASA subraya la necesidad de marcos más sofisticados que incorporen machine learning para predicción de fallos y optimización dinámica de mitigaciones en tiempo real \cite{Gaza2023RHA}.
+
+Entre las direcciones más prometedoras destacan el escalado de arquitecturas RHBD a nodos por debajo de 5 nm, el desarrollo de sistemas neuromórficos tolerantes a radiación y la maduración de enfoques de reconfiguración autónoma a nivel de hardware. Igualmente importante es avanzar en la validación de componentes COTS con técnicas de inteligencia artificial para screening acelerado.
+
+Futuros trabajos deberían explorar también la integración de photonics y tecnologías cuánticas resistentes, que podrían revolucionar las comunicaciones y el cómputo en misiones interestelares. 
+
+Este artículo establece una base técnica sólida, pero solo representa un paso más en el largo camino hacia aviónica verdaderamente fiable para la exploración humana y robótica del espacio profundo.

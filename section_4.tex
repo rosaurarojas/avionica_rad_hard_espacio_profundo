@@ -1,0 +1,51 @@
+\section{Propuesta de Arquitectura Aviónica Rad-Hard}
+
+\subsection{4.1 Arquitectura Multicore RHBD}
+
+Particularmente llamativo resulta el salto que representa el High Performance Spaceflight Computer (HPSC) respecto a generaciones anteriores. Tras años de procesadores que priorizaban la fiabilidad a costa del rendimiento, esta propuesta aprovecha un diseño rad-hard-by-design (RHBD) basado en núcleos RISC-V de 64 bits para ofrecer capacidades que antes parecían reservadas a tierra.
+
+El HPSC integra un complejo de procesadores multicore coherentes en caché, acompañados de capacidades vectoriales optimizadas para procesamiento de señales y tareas de IA/ML. Su arquitectura se organiza alrededor de una fabric de Network-on-Chip (NoC) que asegura comunicación de alta velocidad y baja latencia entre subsistemas, incluyendo un switch Ethernet TSN de grado empresarial con hasta 240 Gbps de ancho de banda agregado \cite{NASA_HPSC2024}.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{fig3.png}
+\caption{Diagrama de bloques de alto nivel de la arquitectura HPSC, mostrando el complejo multicore RISC-V, fabric NoC, switch TSN Ethernet y principales interfaces.}
+\label{fig:hpsc_block}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\caption{Especificaciones de rendimiento clave de la arquitectura propuesta basada en HPSC}
+\label{tab:especs_hpsc}
+\begin{tabular}{lc}
+\hline
+\textbf{Parámetro} & \textbf{Valor} \\
+\hline
+Núcleos RISC-V 64-bit & 8--10 (coherentes) \\
+Rendimiento escalar & $\sim$100$\times$ RAD750 \\
+Procesamiento vectorial & Hasta 256 GFLOPS \\
+IA/ML (INT8) & Hasta 2 TOPS \\
+Consumo típico & $<$20 W (configurable) \\
+Tolerancia TID objetivo & $>$300 krad(Si) \\
+Interfaces clave & TSN Ethernet, PCIe, SpaceWire \\
+\hline
+\end{tabular}
+\end{table}
+
+Esta configuración no solo eleva el rendimiento bruto. Permite modos de operación escalables que ajustan recursos computacionales según la fase de la misión, equilibrando consumo y capacidad de forma dinámica.
+
+\subsection{4.2 Mitigación de SEE y Fault-Tolerance}
+
+Uno de los desafíos persistentes al escalar arquitecturas multicore rad-hard radica en contener los efectos de evento único sin penalizar excesivamente el desempeño. La propuesta combina técnicas probadas a nivel de hardware con mecanismos de tolerancia a fallos distribuidos.
+
+A nivel de circuito, se emplean estructuras RHBD como latches endurecidos, triple modular redundancy (TMR) selectiva en rutas críticas y técnicas de scrubbing temporal. Ejemplos recientes de SoC-FPGA rad-hard como NG-ULTRA demuestran la efectividad de estas aproximaciones en tecnología FDSOI avanzada, logrando inmunidad SEL y robustez ante SEU en condiciones representativas \cite{Chopier2023NGULTRA}.
+
+Lejos de confiar solo en hardware, la arquitectura incorpora monitorización continua de salud, reconfiguración dinámica de núcleos y mecanismos de checkpointing a nivel de sistema. Esta combinación híbrida parece sugerir un mejor compromiso entre overhead y cobertura de fallos en entornos de alta variabilidad radiativa.
+
+\subsection{4.3 Integración con Software cFS}
+
+Resulta revelador observar cómo el hardware más avanzado solo alcanza su potencial cuando se alinea con un framework de software maduro. La propuesta adopta el core Flight System (cFS) de la NASA como capa intermedia, aprovechando su arquitectura modular basada en servicios cFE para garantizar portabilidad y reutilización de aplicaciones de vuelo.
+
+La integración se beneficia de la compatibilidad nativa de los núcleos RISC-V con entornos Linux-like y RTOS certificables. Esto facilita la ejecución de aplicaciones de navegación, procesamiento de ciencia y autonomía sobre el HPSC sin reescribir código central. 
+
+La combinación HPSC + cFS permite asignación dinámica de aplicaciones a núcleos según prioridad y carga, junto con mecanismos de fault containment que aíslan fallos a nivel de aplicación. Aunque todavía requiere validación extensa en entornos representativos, esta integración promete reducir drásticamente tiempos de desarrollo y riesgos en misiones de espacio profundo, cerrando el ciclo entre la robustez del hardware RHBD y la flexibilidad operativa del software de vuelo.

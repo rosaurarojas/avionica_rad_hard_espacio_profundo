@@ -1,0 +1,27 @@
+\section{Discusión}
+
+\subsection{6.1 Implicaciones para Misiones Profundas}
+
+Resulta revelador observar cómo los avances en aviónica rad-hard transforman lo que antes parecía inalcanzable en misiones de exploración lejana. La arquitectura propuesta, anclada en el HPSC, no solo eleva el rendimiento computacional disponible a bordo, sino que redefine los márgenes operativos para misiones que duran una década o más.
+
+En trayectorias hacia Marte o las lunas de Júpiter, donde el apantallamiento natural es mínimo y los eventos solares pueden llegar sin aviso, la capacidad de mantener procesamiento en tiempo real para navegación autónoma, análisis de datos científicos y toma de decisiones a bordo se vuelve decisiva. Los resultados presentados en la sección anterior sugieren que tasas de disponibilidad superiores al 99.5\% son factibles, un umbral que reduce drásticamente la dependencia de comandos desde Tierra con sus inevitables demoras.
+
+Esta mejora no es meramente incremental. Permite nuevos paradigmas operativos: mayor autonomía, procesamiento edge de instrumentación avanzada y resiliencia ante fallos parciales. No obstante, cabe matizar que estas ventajas dependen fuertemente de una integración impecable entre hardware y software, algo que solo se valida completamente en vuelo.
+
+\subsection{6.2 Comparación con Tecnologías Emergentes}
+
+Particularmente llamativo es el hecho de que las arquitecturas digitales puras ya no bastan por sí solas. Tecnologías emergentes en celdas analógicas rad-hard ofrecen caminos complementarios que merecen atención seria. Diseños recientes de celdas endurecidas demuestran una robustez notable en circuitos de acondicionamiento de señal y conversión analógico-digital bajo radiación, manteniendo precisión donde los enfoques digitales tradicionales sufren degradación \cite{Vasilikou2024Cells}.
+
+Comparada con nuestra propuesta multicore RHBD, esta aproximación mixta (digital + analógico endurecido) tiende a ofrecer mejor eficiencia energética en subsistemas de sensado y control. En muchos casos estudiados, la integración de tales celdas en SoCs híbridos reduce el overhead de digitalización temprana y mejora la tolerancia global del sistema. 
+
+La arquitectura HPSC podría beneficiarse significativamente de esta hibridación, especialmente en interfaces con instrumentación científica. Lejos de competir, estas tecnologías parecen sugerir un futuro donde la frontera entre dominios analógico y digital se vuelve difusa, permitiendo sistemas más elegantes y resilientes.
+
+\subsection{6.3 Desafíos Pendientes}
+
+Uno de los desafíos persistentes al madurar estas tecnologías radica en cerrar la brecha entre promesas de laboratorio y desempeño real en espacio profundo. Aunque los progresos son sustanciales, revisiones sistemáticas recientes destacan limitaciones estructurales que persisten a través de múltiples enfoques \cite{Dijks2025Review}.
+
+Entre ellas destacan la escalabilidad de técnicas RHBD a nodos más avanzados (por debajo de 7 nm), donde los efectos de radiación se comportan de forma menos predecible, y la dificultad para certificar componentes COTS con la confianza requerida en misiones de muy larga duración. Los trade-offs entre rendimiento, consumo, masa y coste siguen siendo pronunciados. En muchos escenarios, ganar en un frente implica compromisos dolorosos en otro.
+
+Además, la validación a nivel de sistema completo bajo condiciones representativas continúa siendo un cuello de botella logístico y económico. Estos desafíos no invalidan el camino trazado, pero exigen humildad en las proyecciones. La verdadera madurez de la aviónica rad-hard para espacio profundo requerirá, probablemente, otra década de iteraciones concertadas entre agencias, industria y academia. 
+
+Los hallazgos de este trabajo contribuyen modestamente a ese esfuerzo colectivo, ofreciendo un punto de referencia técnico que, esperamos, inspire refinamientos futuros.

@@ -1,0 +1,39 @@
+\section{Metodologías de Radiation Hardness Assurance (RHA)}
+
+\subsection{3.1 Estándares NASA e IEEE}
+
+Resulta particularmente llamativo cómo la comunidad espacial ha evolucionado desde enfoques fragmentados hacia marcos más sistemáticos de assurance. Aunque los esfuerzos tempranos se centraban principalmente en calificar piezas individuales, la madurez actual reconoce que la verdadera garantía de fiabilidad emerge de un proceso integral que abarca desde la definición del entorno hasta la validación a nivel de sistema.
+
+El estándar de Radiation Hardness Assurance (RHA) de la NASA, en su estado 2023-01, representa un avance clave en esta dirección. Proporciona un marco unificado que equilibra requisitos a nivel de parte con consideraciones arquitectónicas y de misión, especialmente relevante para trayectorias más allá de LEO donde las incertidumbres ambientales se amplifican \cite{Gaza2023RHA}. 
+
+Este documento enfatiza la flexibilidad necesaria para incorporar componentes COTS bajo mitigaciones adecuadas, un cambio de paradigma que refleja la realidad económica y tecnológica actual. No obstante, cabe matizar que su implementación plena todavía enfrenta desafíos en cuanto a consistencia entre diferentes centros y programas.
+
+\subsection{3.2 Pruebas TID, SEE y DDD}
+
+Uno de los desafíos persistentes al diseñar pruebas de radiación radica en reproducir fielmente condiciones que, en el espacio profundo, se manifiestan a lo largo de años. Las evaluaciones de dosis ionizante total (TID) suelen realizarse con fuentes de cobalto-60 o electrones, midiendo degradación paramétrica bajo diferentes tasas de dosis. 
+
+Los efectos de evento único (SEE) requieren aceleradores de partículas pesadas para caracterizar curvas de sección eficaz frente a LET, mientras que los efectos de desplazamiento (DDD) demandan protones o neutrones para simular daño no ionizante.
+
+Un modelo simplificado de dosis acumulada, útil para estimaciones preliminares, se expresa como:
+\begin{equation}
+D(t) = \int_{0}^{t} \dot{D}(\tau) \, d\tau \cdot R_{env} \cdot F_{shield}
+\label{eq:dosis_acumulada}
+\end{equation}
+donde \(\dot{D}\) representa la tasa de dosis ambiental, \(R_{env}\) factores de espectro y \(F_{shield}\) el factor de atenuación por apantallamiento.
+
+Lejos de ser un asunto resuelto, la literatura reciente sugiere que las correlaciones entre pruebas terrestres y entornos reales tienden a mostrar discrepancias, especialmente en tecnologías avanzadas de nodos pequeños \cite{Dijks2025Review}.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{fig2.png}
+\caption{Flujo general del proceso RHA según estándares NASA, destacando las fases de caracterización ambiental, selección de componentes, mitigación y verificación.}
+\label{fig:flujo_rha}
+\end{figure}
+
+\subsection{3.3 Enfoques para COTS en Misiones Profundas}
+
+Particularmente instructivo resulta examinar cómo los enfoques para componentes comerciales off-the-shelf han ganado terreno en misiones de alto perfil. En lugar de depender exclusivamente de piezas rad-hard certificadas --cuyo suministro es limitado y costoso--, los ingenieros combinan screening riguroso, diseño a nivel de board y estrategias de tolerancia a fallos.
+
+Revisiones sistemáticas recientes destacan tanto los avances como las limitaciones persistentes en la aplicación de COTS a espacio profundo \cite{Dijks2025Review}. En muchos casos estudiados, las metodologías de up-screening y derating proporcionan margen suficiente para misiones de duración media, aunque parecen sugerir riesgos elevados cuando la duración excede varios años o las tasas de partículas pesadas aumentan.
+
+Esta sección cierra el círculo con la revisión de estado del arte presentada anteriormente, preparando el terreno para la propuesta arquitectónica concreta que se desarrolla a continuación. El equilibrio entre riesgo, costo y rendimiento sigue siendo, en última instancia, una decisión profundamente contextual.

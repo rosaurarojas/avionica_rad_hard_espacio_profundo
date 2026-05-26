@@ -1,0 +1,39 @@
+\section{Antecedentes y Estado del Arte}
+
+\subsection{2.1 Efectos de Radiación en Electrónica}
+
+Resulta revelador observar cómo un solo evento de radiación puede comprometer años de cuidadoso diseño. Aunque los enfoques tradicionales de shielding han aportado cierta protección, distan de resolver los problemas fundamentales que surgen cuando los dispositivos operan durante misiones que superan los cinco o diez años en espacio profundo.
+
+Particularmente llamativo es el hecho de que los efectos se manifiestan en tres formas principales: la dosis ionizante total (TID) que degrada progresivamente parámetros como el umbral de voltaje y la movilidad de portadores; los efectos de desplazamiento de átomos (DDD) que alteran la estructura cristalina; y los temidos efectos de evento único (SEE), desde upset transitorios hasta latch-up destructivos. 
+
+Proyectos pioneros como el Radiation Hardened Electronics for Space Environments (RHESE) de la NASA sentaron bases importantes en su momento, pero sus limitaciones legacy quedan hoy en evidencia frente a las demandas computacionales actuales \cite{Keys2008RHESE}. En muchos casos estudiados, las arquitecturas de aquella época sacrificaban excesivamente el rendimiento para ganar tolerancia, un trade-off que hoy resulta cada vez más insostenible.
+
+\subsection{2.2 Tecnologías RHBD y RHBP}
+
+Uno de los desafíos persistentes al analizar soluciones rad-hard radica en la elección entre diseño y proceso. Las técnicas rad-hard-by-design (RHBD) modifican la topología de circuitos --añadiendo redundancia temporal, espacial o codificación de errores-- para mitigar SEE sin cambiar la tecnología de fabricación subyacente. Por otro lado, rad-hard-by-process (RHBP) actúa sobre los procesos de fabricación mismos, utilizando sustratos SOI o apilamiento de capas especializadas.
+
+Lejos de ser enfoques mutuamente excluyentes, la tendencia actual apunta hacia combinaciones híbridas. No obstante, cabe matizar que ambas estrategias elevan significativamente el costo y reducen la densidad de integración respecto a componentes comerciales. Esta realidad empuja a muchos equipos a explorar enfoques COTS con mitigación a nivel de sistema, aunque con riesgos que se magnifican en trayectorias más allá de la magnetosfera.
+
+\subsection{2.3 Revisión de Procesadores Espaciales}
+
+Resulta particularmente instructivo examinar cómo han evolucionado los procesadores espaciales en los últimos años. Mientras los dispositivos legacy basados en arquitecturas PowerPC o LEON ofrecían fiabilidad probada pero rendimiento modesto, las nuevas generaciones de System-on-Chip (SoC) rad-tolerant buscan cerrar esa brecha.
+
+Evaluaciones recientes del NVIDIA Tegra K1 rad-tolerant destacan capacidades interesantes en procesamiento paralelo, aunque muestran degradación notable bajo exposición acumulada \cite{Landauer2023Tegra}. Análisis comparativos más amplios entre soluciones NVIDIA y AMD revelan mejoras sustanciales en performance-per-watt, pero también subrayan limitaciones persistentes en entornos de alta radiación \cite{Briggs2025SoC}.
+
+\begin{table}[t]
+\centering
+\caption{Comparativa de procesadores rad-hard y rad-tolerant representativos}
+\label{tab:comparativa_procesadores}
+\begin{tabular}{lcccc}
+\hline
+\textbf{Procesador} & \textbf{Tecnología} & \textbf{Rendimiento (GFLOPS)} & \textbf{Tolerancia TID (krad)} & \textbf{Consumo (W)} \\
+\hline
+Legacy (e.g. RAD750) & RHBP & $\sim$0.4 & >1000 & 5--10 \\
+Tegra K1 (rad-tolerant) & COTS+mitig. & 300+ & 50--100 & 10--15 \\
+HPSC (en desarrollo) & RHBD Multicore & 100--200 estimado & >300 & <20 \\
+AMD Versal ACAP & Rad-tolerant & Alto & Variable & Moderado \\
+\hline
+\end{tabular}
+\end{table}
+
+En síntesis, aunque el progreso es palpable, persisten brechas importantes entre las capacidades requeridas para misiones de espacio profundo y lo que ofrecen las tecnologías disponibles en la actualidad. Esta revisión establece el punto de partida técnico para las propuestas que se desarrollarán en secciones posteriores.
